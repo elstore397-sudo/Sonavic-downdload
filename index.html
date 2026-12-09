@@ -545,7 +545,7 @@
         version: "V3.0.1",
         date: "9 Desember 2026",
         isLatest: true,
-        image: "", // Contoh: "./update-v301.jpg" (kosongkan "" jika belum pakai gambar)
+        image: "",
         imageCaption: "Tampilan 5-Band EDYE MASTER MB dengan pita khusus SUB 20–55 Hz",
         note: "Pengguna lama V3.0.0 yang lisensinya sudah aktif dapat langsung memakai V3.0.1 tanpa perlu aktivasi ulang.",
         changes: [
@@ -765,20 +765,13 @@
       const metode = activeMethod === 'qris' ? 'QRIS (a/n SANOVIC)' : 'Transfer DANA (a/n EDI KRISDIANTO)';
 
       const deviceBlock = rawDeviceId
-        ? "*Device ID (Ketuk untuk salin):*
-```" + rawDeviceId + "```"
+        ? "*Device ID (Ketuk untuk salin):*\n```" + rawDeviceId + "```"
         : "*Device ID:* _(Belum diisi - akan dikirim menyusul)_";
 
       const pesan =
-        "Halo Admin *" + STORE_CONFIG.adminName + "* (*EDYE PROJECT*),
-
-" +
-        "Saya sudah melakukan pembayaran *" + STORE_CONFIG.appName + "* (" + STORE_CONFIG.priceFormatted + ") via *" + metode + "*.
-
-" +
-        deviceBlock + "
-
-" +
+        "Halo Admin *" + STORE_CONFIG.adminName + "* (*EDYE PROJECT*),\n\n" +
+        "Saya sudah melakukan pembayaran *" + STORE_CONFIG.appName + "* (" + STORE_CONFIG.priceFormatted + ") via *" + metode + "*.\n\n" +
+        deviceBlock + "\n\n" +
         "Berikut saya lampirkan bukti transfernya. Mohon diproses kode aktivasinya. Terima kasih!";
 
       const waUrl = "https://wa.me/" + STORE_CONFIG.adminWhatsApp + "?text=" + encodeURIComponent(pesan);

@@ -218,6 +218,15 @@
             <span id="labelNewUserVersion" class="text-[11px] sm:text-xs font-mono font-bold text-goldBright tracking-wider mt-0.5">SONAVIC V3.0.1 • LIHAT CHANGELOG</span>
           </div>
         </button>
+
+        <!-- Frame Jumlah Download (Mulai 645 unduhan & bertambah saat klik unduh di pop-up) -->
+        <div class="flex justify-center pt-0.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-console/90 border border-gold/25 text-[11px] font-mono text-gray-300 shadow-inner">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="downloadCountDisplay" class="font-bold text-goldBright">645</span>
+            <span class="text-gray-400">unduhan</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -527,6 +536,7 @@
     const STORE_CONFIG = {
       appName: "SONAVIC PRO AUDIO",
       latestVersion: "V3.0.1",
+      baseDownloadCount: 645,
       priceFormatted: "Rp 40.000",
       adminName: "EDI KRISDIANTO",
       adminWhatsApp: "6285156667887",
@@ -583,6 +593,63 @@
     ];
 
     let activeMethod = 'qris';
+    const DOWNLOAD_COUNTER_API = "https://api.counterapi.dev/v1/edye-project-sonavic/apk-downloads";
+    const LOCAL_DOWNLOAD_KEY = "sonavic_download_count_v1";
+
+    function formatNumberId(num) {
+      return Number(num).toLocaleString("id-ID");
+    }
+
+    function updateDownloadDisplay(count) {
+      const el = document.getElementById("downloadCountDisplay");
+      if (el) {
+        el.textContent = formatNumberId(count);
+      }
+    }
+
+    function getLocalDownloadCount() {
+      const saved = parseInt(localStorage.getItem(LOCAL_DOWNLOAD_KEY), 10);
+      return (!isNaN(saved) && saved >= STORE_CONFIG.baseDownloadCount)
+        ? saved
+        : STORE_CONFIG.baseDownloadCount;
+    }
+
+    function initDownloadCounter() {
+      const currentLocal = getLocalDownloadCount();
+      updateDownloadDisplay(currentLocal);
+
+      fetch(DOWNLOAD_COUNTER_API + "/")
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+          if (data && typeof data.count === "number") {
+            const total = STORE_CONFIG.baseDownloadCount + data.count;
+            localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(total));
+            updateDownloadDisplay(total);
+          }
+        })
+        .catch(function() {
+          // Gunakan angka lokal jika offline
+        });
+    }
+
+    function incrementDownloadCounter() {
+      const nextLocal = getLocalDownloadCount() + 1;
+      localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(nextLocal));
+      updateDownloadDisplay(nextLocal);
+
+      fetch(DOWNLOAD_COUNTER_API + "/up")
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+          if (data && typeof data.count === "number") {
+            const total = STORE_CONFIG.baseDownloadCount + data.count;
+            localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(total));
+            updateDownloadDisplay(total);
+          }
+        })
+        .catch(function() {
+          // Angka tetap bertambah di perangkat user jika API gagal
+        });
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -700,6 +767,7 @@
         : 'UNDUH APK TRIAL (' + latest.version + ')';
 
       downloadBtn.onclick = function() {
+        incrementDownloadCounter();
         showToast('Mengunduh SONAVIC_' + latest.version + '.apk...');
         setTimeout(closeChangelogModal, 600);
       };
@@ -789,6 +857,9 @@
       if (STORE_CONFIG.customQrisImageUrl && STORE_CONFIG.customQrisImageUrl.trim() !== "") {
         qrisImg.src = STORE_CONFIG.customQrisImageUrl;
       }
+
+      // Inisialisasi penghitung unduhan (mulai 645 unduhan)
+      initDownloadCounter();
 
       // Render daftar riwayat update di halaman utama
       renderChangelogSection();

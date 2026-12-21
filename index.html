@@ -10,7 +10,6 @@
       --gold: #f0c65e;
       --gold-2: #b98929;
       --teal: #1fd1c2;
-      --teal-dark: #0a3538;
       --text: #eef6f6;
       --muted: #98b1b3;
     }
@@ -32,13 +31,10 @@
     header {
       padding: 28px 20px 18px;
       text-align: center;
-      position: relative;
     }
 
     .brand-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -77,21 +73,19 @@
     }
 
     .card {
-      position: relative;
       border-radius: 22px;
       padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
       background: rgba(10, 24, 28, 0.84);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .card:hover { transform: translateY(-5px); }
+    .card:hover { transform: translateY(-4px); }
 
     .card.sonavic {
       border-color: rgba(240, 198, 94, 0.42);
@@ -100,21 +94,11 @@
         linear-gradient(165deg, #16181d 0%, #0b1014 100%);
     }
 
-    .card.sonavic:hover {
-      border-color: var(--gold);
-      box-shadow: 0 26px 70px rgba(240, 198, 94, 0.16);
-    }
-
     .card.daw {
       border-color: rgba(31, 209, 194, 0.45);
       background:
         radial-gradient(circle at top right, rgba(31, 209, 194, 0.18), transparent 48%),
         linear-gradient(165deg, #092b2f 0%, #061518 100%);
-    }
-
-    .card.daw:hover {
-      border-color: var(--teal);
-      box-shadow: 0 26px 70px rgba(31, 209, 194, 0.18);
     }
 
     .card-top {
@@ -158,7 +142,6 @@
     .card h2 {
       font-size: 2rem;
       font-weight: 800;
-      letter-spacing: 1px;
       margin-bottom: 8px;
     }
 
@@ -169,9 +152,8 @@
       margin-bottom: 18px;
     }
 
-    /* Mini FFT Meter Animation */
     .spectrum {
-      height: 58px;
+      height: 54px;
       border-radius: 14px;
       padding: 10px 14px;
       display: flex;
@@ -204,7 +186,7 @@
       list-style: none;
       display: grid;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
       font-size: 0.94rem;
       color: #e4f0f0;
     }
@@ -216,9 +198,86 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    .payment-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .payment-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .qris-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .qris-thumb {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .method-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .method-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(240, 198, 94, 0.4);
+      background: rgba(240, 198, 94, 0.14);
+      color: #ffe39b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .steps {
+      padding-left: 18px;
+      color: #c7d9da;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .steps strong { color: #ffffff; }
+
     .cta {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 12px;
     }
 
@@ -247,7 +306,28 @@
     .btn-wa {
       color: var(--text);
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .qris-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .qris-modal.open { display: flex; }
+
+    .qris-modal img {
+      max-width: 360px;
+      width: 100%;
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px;
     }
 
     footer {
@@ -268,20 +348,19 @@
   <header>
     <div class="brand-pill">EDYE PROJECT • OFFICIAL PORTAL</div>
     <h1>AUDIO CONSOLE SUITE</h1>
-    <p>Pilih rilisan APK resmi, cek fitur utama, atau langsung hubungi admin untuk lisensi offline</p>
+    <p>Download APK resmi, bayar lisensi offline via QRIS / Transfer, lalu kirim bukti TF & Device ID ke WhatsApp</p>
   </header>
 
   <main class="portal">
+    <!-- SONAVIC -->
     <section class="card sonavic">
       <div>
         <div class="card-top">
-          <span class="tag">PREFIX SNV- / SCL-</span>
+          <span class="tag">PREFIX SNV-</span>
           <span class="price-chip">Offline License</span>
         </div>
         <h2>SONAVIC</h2>
-        <p class="desc">
-          Konsol DSP & tuning audio pro untuk SONAVIC dengan aktivasi kunci per perangkat.
-        </p>
+        <p class="desc">Konsol DSP & tuning audio pro untuk SONAVIC dengan aktivasi kunci per perangkat.</p>
         <div class="spectrum" aria-hidden="true">
           <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
           <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -289,17 +368,41 @@
           <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
         </div>
         <ul class="features">
-          <li>🎛️ Dukungan rilisan SONAVIC</li>
+          <li>🎛️ Dukungan UPDATE SONAVIC</li>
           <li>🔐 Validasi lisensi offline stabil per Device ID</li>
           <li>⚡ Siap pakai untuk tuning & kebutuhan lapangan</li>
         </ul>
+
+        <div class="payment-box">
+          <div class="payment-title">Pembayaran & Konfirmasi SONAVIC</div>
+          <div class="qris-row">
+            <img class="qris-thumb" src="qris.png" alt="SONAVIC" onclick="openQrisModal(this.src)" />
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:#fff;">QRIS All Payment</div>
+              <div style="font-size:0.8rem;color:#98b1b3;">Tap gambar untuk perbesar & scan</div>
+            </div>
+          </div>
+          <div class="method-list">
+            <div class="method-row">
+              <span><strong>DANA / GoPay:</strong> 082223333385</span>
+              <button class="copy-btn" type="button" onclick="copyText('082223333385', this)">Salin</button>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>Scan <strong>QRIS</strong> atau transfer sesuai nominal paket <strong>SONAVIC</strong>.</li>
+            <li>Buka aplikasi, salin <strong>Device ID</strong> (<code>SNV-...</code>).</li>
+            <li>Kirim <strong>foto bukti TF + Device ID</strong> ke WA admin untuk menerima kode <code>EDYE-...</code>.</li>
+          </ol>
+        </div>
       </div>
+
       <div class="cta">
-        <a class="btn btn-main" href="https://github.com/elstore397-sudo/Sonavic-downdload/releases/download/Latest/SONAVIC_V3.0.3.apk" target="_blank" rel="noopener">Download SONAVIC</a>
-        <a class="btn btn-wa" href="https://wa.me/6285156667887?text=Halo%20EDYE%20PROJECT%2C%20order%20lisensi%20SONAVIC" target="_blank" rel="noopener">Aktivasi WA</a>
+        <a class="btn btn-main" href="LINK_DOWNLOAD_SONAVIC_APK" target="_blank" rel="noopener">Download SONAVIC</a>
+        <a class="btn btn-wa" href="https://wa.me/6285156667887?text=Halo%20EDYE%20PROJECT%2C%20saya%20sudah%20TF%20lisensi%20SONAVIC.%0ABukti%20TF%3A%20%5Blampirkan%20foto%5D%0ADevice%20ID%20%28SNV%2FSCL%29%3A%20" target="_blank" rel="noopener">Kirim Bukti TF & ID</a>
       </div>
     </section>
 
+    <!-- DAW-DROID -->
     <section class="card daw">
       <div>
         <div class="card-top">
@@ -307,9 +410,7 @@
           <span class="price-chip">Promo Rp 35rb</span>
         </div>
         <h2>DAW-DROID</h2>
-        <p class="desc">
-          Player & mastering Android dengan FFT 5 mode, kontrol YouTube nonstop.
-        </p>
+        <p class="desc">Player & mastering Android dengan FFT 5 mode, kontrol YouTube nonstop, dan auto-restore PRO.</p>
         <div class="spectrum" aria-hidden="true">
           <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
           <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -321,14 +422,63 @@
           <li>▶️ Kontrol YouTube minim/zoom + auto-unmute & anti-idle</li>
           <li>🛡️ Trial 48 jam anti-reset & auto-restore lisensi PRO</li>
         </ul>
+
+        <div class="payment-box">
+          <div class="payment-title">Pembayaran & Konfirmasi DAW-DROID</div>
+          <div class="qris-row">
+            <img class="qris-thumb" src="qris.png" alt="QRIS EDYE PROJECT" onclick="openQrisModal(this.src)" />
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:#fff;">QRIS All Payment</div>
+              <div style="font-size:0.8rem;color:#98b1b3;">Tap gambar untuk perbesar & scan</div>
+            </div>
+          </div>
+          <div class="method-list">
+            <div class="method-row">
+              <span><strong>BCA / Bank:</strong> GANTI_NO_REK (a.n. NAMA_ADMIN)</span>
+              <button class="copy-btn" type="button" onclick="copyText('GANTI_NO_REK', this)">Salin</button>
+            </div>
+            <div class="method-row">
+              <span><strong>DANA / OVO / GoPay:</strong> GANTI_NO_EWALLET</span>
+              <button class="copy-btn" type="button" onclick="copyText('GANTI_NO_EWALLET', this)">Salin</button>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>Scan <strong>QRIS</strong> atau transfer nominal promo <strong>DAW-DROID</strong> (atau coba trial 48 jam dulu).</li>
+            <li>Buka aplikasi, salin <strong>Device ID</strong> (<code>DD-XXXX-XXXX</code>).</li>
+            <li>Kirim <strong>foto bukti TF + Device ID</strong> ke WA admin untuk aktivasi <code>EDYE-...</code>.</li>
+          </ol>
+        </div>
       </div>
+
       <div class="cta">
         <a class="btn btn-main" href="LINK_DOWNLOAD_DAW_DROID_APK" target="_blank" rel="noopener">Download DAW-DROID</a>
-        <a class="btn btn-wa" href="https://wa.me/6285156667887?text=MAU%20TRIAL%20DAW-DROID" target="_blank" rel="noopener">Aktivasi WA</a>
+        <a class="btn btn-wa" href="https://wa.me/628XXXXXXXXXX?text=Halo%20EDYE%20PROJECT%2C%20saya%20sudah%20TF%20lisensi%20DAW-DROID.%0ABukti%20TF%3A%20%5Blampirkan%20foto%5D%0ADevice%20ID%20%28DD-%29%3A%20" target="_blank" rel="noopener">Kirim Bukti TF & ID</a>
       </div>
     </section>
   </main>
 
+  <div id="qrisModal" class="qris-modal" onclick="closeQrisModal()">
+    <img id="qrisModalImg" src="" alt="QRIS Preview" />
+  </div>
+
   <footer>© 2026 EDYE PROJECT — All rights reserved.</footer>
+
+  <script>
+    function copyText(value, btn) {
+      navigator.clipboard?.writeText(value);
+      const oldText = btn.textContent;
+      btn.textContent = "Tersalin";
+      setTimeout(() => { btn.textContent = oldText; }, 1400);
+    }
+
+    function openQrisModal(src) {
+      document.getElementById("qrisModalImg").src = src;
+      document.getElementById("qrisModal").classList.add("open");
+    }
+
+    function closeQrisModal() {
+      document.getElementById("qrisModal").classList.remove("open");
+    }
+  </script>
 </body>
 </html>

@@ -1,1024 +1,234 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SONAVIC PRO AUDIO V3.0.3 — 32-Band DSP & Equalizer | EDYE PROJECT</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <title>EDYE PROJECT — Official Download Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#0D0D0F',
-            console: '#16161A',
-            panel: '#1E1E24',
-            burgundy: '#6B1228',
-            burgundyLight: '#941B39',
-            gold: '#D4AF37',
-            goldBright: '#F3C64F',
-          }
-        }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #071113;
+      color: #f4f7f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 18px 24px;
+      text-align: center;
+      background: #0b1b1e;
+      border-bottom: 1px solid rgba(230, 191, 98, 0.25);
+    }
+
+    .topbar h1 {
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      color: #e6bf62;
+    }
+
+    .topbar p {
+      font-size: 0.9rem;
+      color: #a9b8ba;
+      margin-top: 4px;
+    }
+
+    /* Opsi 1: Split 2 Kolom Kanan - Kiri */
+    .split-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 24px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0d1f22;
+    }
+
+    .card.sonavic {
+      border-color: rgba(230, 191, 98, 0.35);
+      background: linear-gradient(160deg, #16181c 0%, #0d1216 100%);
+    }
+
+    .card.daw-droid {
+      border-color: rgba(31, 184, 172, 0.45);
+      background: linear-gradient(160deg, #0b2d30 0%, #07191b 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .sonavic .badge {
+      background: rgba(230, 191, 98, 0.16);
+      color: #e6bf62;
+    }
+
+    .daw-droid .badge {
+      background: rgba(31, 184, 172, 0.18);
+      color: #38e2d5;
+    }
+
+    .card h2 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .card p.desc {
+      color: #c5d2d4;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+      color: #dce7e8;
+      font-size: 0.95rem;
+    }
+
+    .features li {
+      margin-bottom: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+      text-align: center;
+      flex: 1;
+      min-width: 150px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .sonavic .btn-primary {
+      background: #e6bf62;
+      color: #141414;
+    }
+
+    .daw-droid .btn-primary {
+      background: linear-gradient(90deg, #1fb8ac, #e6bf62);
+      color: #07191b;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f4f7f7;
+      background: transparent;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: #889b9d;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Responsif di HP: berubah jadi atas - bawah */
+    @media (max-width: 820px) {
+      .split-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
       }
     }
-  </script>
-
-  <style>
-    body {
-      background-color: #0D0D0F;
-      color: #F4F4F6;
-      overflow-x: hidden;
-    }
-
-    .console-card {
-      background: linear-gradient(145deg, #18181D 0%, #121216 100%);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .console-card-hover {
-      transition: all 0.25s ease;
-    }
-    .console-card-hover:hover {
-      border-color: rgba(212, 175, 55, 0.55);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(107, 18, 40, 0.25);
-    }
-
-    .gold-gradient-btn {
-      background: linear-gradient(135deg, #F3C64F 0%, #D4AF37 55%, #B58E22 100%);
-      color: #0D0D0F;
-      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
-      transition: all 0.2s ease;
-    }
-    .gold-gradient-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 28px rgba(243, 198, 79, 0.5);
-    }
-    .gold-gradient-btn:active {
-      transform: scale(0.98);
-    }
-
-    .burgundy-badge {
-      background: linear-gradient(90deg, rgba(107, 18, 40, 0.85) 0%, rgba(148, 27, 57, 0.65) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    @keyframes eqPulse1 { 0%, 100% { height: 28%; } 50% { height: 92%; } }
-    @keyframes eqPulse2 { 0%, 100% { height: 75%; } 50% { height: 32%; } }
-    @keyframes eqPulse3 { 0%, 100% { height: 42%; } 50% { height: 98%; } }
-    @keyframes eqPulse4 { 0%, 100% { height: 85%; } 50% { height: 24%; } }
-
-    .eq-bar-1 { animation: eqPulse1 1.1s ease-in-out infinite; }
-    .eq-bar-2 { animation: eqPulse2 0.9s ease-in-out infinite; }
-    .eq-bar-3 { animation: eqPulse3 1.3s ease-in-out infinite; }
-    .eq-bar-4 { animation: eqPulse4 1.0s ease-in-out infinite; }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-obsidian">
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-console border border-gold text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold whitespace-nowrap">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span id="toastMessage">Berhasil disalin!</span>
-  </div>
-
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-burgundy to-obsidian border border-gold/50 flex items-end justify-center gap-1 p-2 shadow-inner shrink-0">
-          <span class="w-1 bg-goldBright rounded-full eq-bar-1"></span>
-          <span class="w-1 bg-goldBright rounded-full eq-bar-3"></span>
-          <span class="w-1 bg-goldBright rounded-full eq-bar-2"></span>
-          <span class="w-1 bg-goldBright rounded-full eq-bar-4"></span>
-        </div>
-        <div class="flex items-center flex-wrap gap-2">
-          <span class="font-black tracking-wider text-base sm:text-lg text-white">SONAVIC PRO AUDIO</span>
-          <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-widest text-gold px-2 py-0.5 rounded bg-burgundy/40 border border-gold/30">EDYE PROJECT</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="#changelog" class="hidden md:inline-block text-xs font-semibold text-gray-300 hover:text-gold px-2.5 py-2 transition">Changelog</a>
-        <a href="#cara-beli" class="hidden md:inline-block text-xs font-semibold text-gray-300 hover:text-gold px-2.5 py-2 transition">Cara Pembelian</a>
-        <a href="https://wa.me/6285156667887?text=Halo%20Admin%20Edi%20Krisdianto%20(EDYE%20PROJECT)%2C%20saya%20ingin%20bertanya%20seputar%20SONAVIC%20PRO%20AUDIO." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-white bg-emerald-950/70 hover:bg-emerald-800/70 border border-emerald-500/40 px-3 py-1.5 rounded-lg transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Chat Admin</span>
-        </a>
-      </div>
-    </div>
+<body>
+  <header class="topbar">
+    <h1>EDYE PROJECT</h1>
+    <p>Pilih aplikasi yang ingin diunduh atau diaktivasi</p>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-burgundy/25 blur-[130px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-5xl mx-auto text-center relative z-10">
-      <div class="inline-flex items-center gap-2 burgundy-badge px-4 py-1.5 rounded-full mb-6">
-        <span class="w-2 h-2 rounded-full bg-goldBright animate-ping"></span>
-        <span class="text-[11px] sm:text-xs font-mono font-bold tracking-widest text-goldBright uppercase">
-          EDYE PROJECT • PRO AUDIO DSP FOR ANDROID
-        </span>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.15] mb-5">
-        Ubah Audio HP Jadi <span class="text-transparent bg-clip-text bg-gradient-to-r from-goldBright via-gold to-amber-200">Rasa DLMS &amp; Studio</span>
-      </h1>
-
-      <p class="max-w-2xl mx-auto text-sm sm:text-lg text-gray-300 leading-relaxed mb-8">
-        <strong>SONAVIC PRO AUDIO</strong> adalah prosesor suara 32-Band Equalizer &amp; 11 Modul DSP lengkap dengan <strong>Smart Auto-Tune</strong>. Bikin bass <em>glerr</em> empuk, vokal jernih, dan separasi stereo luas. Sudah ada <strong>YOUTUBE</strong> &amp; <strong>PEMUTAR MP3</strong> internal, bebas tes dulu di <strong>Mode Trial Gratis</strong>!
-      </p>
-
-      <!-- Price Card Highlight -->
-      <div class="max-w-md mx-auto console-card rounded-2xl p-5 mb-8 border border-gold/40">
-        <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-1">
-          <span>LISENSI PRO PERMANEN (1 PERANGKAT)</span>
-          <span class="text-emerald-400 font-bold">● PROMO RILIS</span>
-        </div>
-        <div class="flex items-baseline justify-center gap-3 my-2">
-          <span class="text-base sm:text-lg text-gray-500 line-through font-semibold">Rp 65.000</span>
-          <span class="text-3xl sm:text-4xl font-black text-goldBright tracking-tight">Rp 40.000</span>
-        </div>
-        <p class="text-xs text-gray-400">Sekali bayar seumur hidup • Buka semua 11 modul DSP &amp; Recorder • Tanpa biaya bulanan</p>
-      </div>
-
-      <!-- Primary Buy Button & Dual Download Buttons -->
-      <div class="max-w-md mx-auto space-y-3.5">
-        <!-- Tombol Beli Utama -->
-        <button type="button" id="btnBuyHero" class="w-full gold-gradient-btn font-black text-xs sm:text-sm px-5 py-4 rounded-xl flex items-center justify-center text-center gap-2 cursor-pointer">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-          </svg>
-          <span>AKTIVASI LISENSI PRO • Rp 40.000</span>
-        </button>
-
-        <!-- Tombol Kontak Admin Langsung ke WhatsApp -->
-        <a href="https://wa.me/6285156667887?text=Halo%20Admin%20Edi%20Krisdianto%20(EDYE%20PROJECT)%2C%20saya%20ingin%20konsultasi%20/%20pesan%20lisensi%20SONAVIC%20PRO%20AUDIO." target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-950/75 hover:bg-emerald-900/80 text-white border border-emerald-500/45 hover:border-emerald-400 font-bold px-5 py-3.5 rounded-xl flex items-center justify-center gap-3 transition cursor-pointer shadow-lg">
-          <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          <div class="flex flex-col items-center leading-tight">
-            <span class="text-xs sm:text-sm font-extrabold text-white">HUBUNGI ADMIN RESMI (EDI KRISDIANTO)</span>
-            <span class="text-[11px] sm:text-xs font-mono font-bold text-emerald-300 tracking-wider mt-0.5">WhatsApp: 0851-5666-7887</span>
-          </div>
-        </a>
-
-        <!-- Peringatan Anti Penipuan -->
-        <div class="bg-red-950/55 border border-red-500/45 rounded-xl p-4 text-left shadow-lg">
-          <div class="flex items-center gap-2 text-red-400 font-black text-xs uppercase tracking-wider mb-1.5">
-            <span>⚠️ PERINGATAN HATI-HATI PENIPUAN</span>
-          </div>
-          <p class="text-[11px] sm:text-xs text-gray-200 leading-relaxed">
-            Nomor Admin resmi <strong>SONAVIC / EDYE PROJECT HANYA SATU</strong> yaitu <strong class="text-emerald-300 font-mono">0851-5666-7887</strong> a/n <strong class="text-white">EDI KRISDIANTO</strong>.
-          </p>
-          <ul class="mt-2 space-y-1 text-[11px] sm:text-xs text-gray-300">
-            <li>• Pembayaran <strong>DANA</strong> resmi hanya atas nama <strong class="text-goldBright">EDI KRISDIANTO</strong> (<span class="font-mono">082223333385</span>).</li>
-            <li>• Pembayaran <strong>QRIS</strong> resmi hanya atas nama <strong class="text-goldBright">SANOVIC</strong>.</li>
-            <li class="text-red-300 font-semibold">• Selain nomor &amp; nama di atas dipastikan PENIPU!</li>
-          </ul>
-        </div>
-
-        <!-- Tombol 1: Untuk User Lama (Membuka Pop-Up Changelog sebelum Download) -->
-        <button type="button" id="btnDownloadOldUser" class="w-full bg-console hover:bg-panel text-gray-200 border border-white/15 hover:border-gold/50 font-bold px-5 py-3.5 rounded-xl flex items-center justify-center gap-3 transition cursor-pointer">
-          <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <div class="flex flex-col items-center leading-tight">
-            <span class="text-xs sm:text-sm font-bold text-white">Untuk User Lama Ambil Disini</span>
-            <span id="labelOldUserVersion" class="text-[11px] sm:text-xs font-mono font-bold text-goldBright tracking-wider mt-0.5">SONAVIC V3.0.3 • LIHAT CHANGELOG</span>
-          </div>
-        </button>
-
-        <!-- Pemisah "Atau" -->
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-white/10"></div>
-          <span class="flex-shrink mx-3 text-[11px] font-mono uppercase tracking-widest text-gray-500">Atau Pengguna Baru</span>
-          <div class="flex-grow border-t border-white/10"></div>
-        </div>
-
-        <!-- Tombol 2: Untuk User Baru (Mode Trial Freemium) -->
-        <button type="button" id="btnDownloadNewUser" class="w-full bg-console hover:bg-panel text-gray-200 border border-white/15 hover:border-gold/50 font-bold px-5 py-3.5 rounded-xl flex items-center justify-center gap-3 transition cursor-pointer">
-          <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <div class="flex flex-col items-center leading-tight">
-            <span class="text-xs sm:text-sm font-bold text-white">DOWNLOAD GRATIS (MODE TRIAL)</span>
-            <span id="labelNewUserVersion" class="text-[11px] sm:text-xs font-mono font-bold text-goldBright tracking-wider mt-0.5">SONAVIC V3.0.3 • LIHAT CHANGELOG</span>
-          </div>
-        </button>
-
-        <!-- Frame Jumlah Download (Mulai 645 unduhan & bertambah saat klik unduh di pop-up) -->
-        <div class="flex justify-center pt-0.5">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-console/90 border border-gold/25 text-[11px] font-mono text-gray-300 shadow-inner">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span id="downloadCountDisplay" class="font-bold text-goldBright">645</span>
-            <span class="text-gray-400">unduhan</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION PERBANDINGAN MODE TRIAL VS LISENSI PRO
-       ===================================================================== -->
-  <section class="py-10 sm:py-12 px-4 sm:px-6 border-t border-white/5 bg-console/30">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-7">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">SISTEM FREEMIUM TRANSPARAN</span>
-        <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Mode Trial Gratis vs. Lisensi Pro Permanen</h2>
-        <p class="text-xs sm:text-sm text-gray-400 mt-1">Coba dulu pemutar &amp; EQ dasarnya tanpa batas waktu, lalu aktifkan lisensi untuk membuka seluruh kekuatan DSP.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Kartu Trial Gratis -->
-        <div class="console-card rounded-2xl p-5 border border-white/15">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300">MODE TRIAL GRATIS</span>
-            <span class="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded bg-white/10 text-gray-200">TANPA LISENSI</span>
-          </div>
-          <ul class="space-y-2 text-xs text-gray-300 leading-relaxed">
-            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Pemutar <strong>YouTube</strong> &amp; <strong>MP3/MP4</strong> per-folder (anti-pause, tombol refresh, &amp; long-press hapus file).</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>32-Band Graphic EQ</strong> &amp; <strong>Anti-Clip Limiter</strong> terbuka penuh untuk uji kualitas suara.</span></li>
-            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Pengaturan <strong>Audio Buffer Size (AUTO / 50–150 ms)</strong>, navigasi DSP Rack lipat, &amp; pointer mouse eksternal.</span></li>
-            <li class="flex items-start gap-2 text-gray-400"><span class="text-amber-400 font-bold">🔒</span><span><strong>Smart Auto-Tune</strong>, Modul Pro (<em>EDYE MASTER MB / SUB GAIN, Exciter, Imager, Reverb, Delay, Crossover, Resonance</em>) &amp; <em>Recorder</em> terkunci.</span></li>
-          </ul>
-        </div>
-
-        <!-- Kartu Lisensi Pro -->
-        <div class="console-card rounded-2xl p-5 border border-gold/50 bg-gradient-to-br from-burgundy/25 to-console">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-goldBright">LISENSI PRO AKTIF</span>
-            <span class="px-2.5 py-0.5 text-[10px] font-mono font-black rounded bg-goldBright text-obsidian">RP 40.000 SEUMUR HIDUP</span>
-          </div>
-          <ul class="space-y-2 text-xs text-gray-200 leading-relaxed">
-            <li class="flex items-start gap-2"><span class="text-goldBright font-bold">★</span><span>Membuka <strong>Smart Acoustic Auto-Tune</strong> dengan kurva monitoring real-time, <em>Lock Curve</em>, &amp; mode intensitas.</span></li>
-            <li class="flex items-start gap-2"><span class="text-goldBright font-bold">★</span><span>Membuka seluruh <strong>11 Modul DSP</strong> (termasuk <strong>EDYE MASTER MB</strong> + kontrol <strong>SUB THR &amp; SUB GAIN 20–55 Hz</strong>, Parametric EQ, Exciter, Imager, Crossover, Reverb, Delay, Transposer, &amp; Bass Resonance).</span></li>
-            <li class="flex items-start gap-2"><span class="text-goldBright font-bold">★</span><span><strong>Internal Audio Recorder</strong> (rekam hasil DSP langsung ke MP3, WAV, atau M4A).</span></li>
-            <li class="flex items-start gap-2"><span class="text-goldBright font-bold">★</span><span><strong>Simpan, Import, &amp; Bagikan</strong> kode preset terenkripsi tanpa batas.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION CHANGELOG & RIWAYAT UPDATE
-       ===================================================================== -->
-  <section id="changelog" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-obsidian">
-    <div class="max-w-3xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">EDYE PROJECT • RELEASE LOG</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Riwayat Update &amp; Changelog</h2>
-          <p class="text-xs sm:text-sm text-gray-400 mt-1">Catatan lengkap fitur baru, penyempurnaan DSP, dan perbaikan setiap rilis SONAVIC.</p>
-        </div>
-        <span id="latestVersionBadge" class="self-start sm:self-auto px-3 py-1.5 text-xs font-mono font-bold rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
-          ● TERBARU: V3.0.3
-        </span>
-      </div>
-
-      <!-- Container Accordion Riwayat Versi (Dirender Otomatis dari CHANGELOG_DATA) -->
-      <div id="changelogList" class="space-y-3.5"></div>
-    </div>
-  </section>
-
-  <!-- 11 Pro Audio Modules Section -->
-  <section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/5 bg-console/40">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">ARSITEKTUR AUDIO LENGKAP</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">11 Modul DSP Dalam Satu Genggaman</h2>
-        <p class="text-xs sm:text-sm text-gray-400 mt-2 max-w-xl mx-auto">
-          Bekerja mulus untuk YouTube background, Spotify, TikTok, maupun pemutar musik lokal dengan perlindungan <em>Limiter</em> &amp; <em>Subsonic Filter</em>.
+  <main class="split-container">
+    <!-- Kolom Kiri: SONAVIC -->
+    <section class="card sonavic">
+      <div>
+        <span class="badge">PREFIX SNV- / SCL-</span>
+        <h2>SONAVIC</h2>
+        <p class="desc">
+          Konsol DSP & audio pro untuk kebutuhan tuning, sistem suara, dan aktivasi lisensi offline.
         </p>
+        <ul class="features">
+          <li>• Dukungan rilisan SONAVIC & SONACAL LIVE</li>
+          <li>• Aktivasi lisensi offline per perangkat</li>
+          <li>• Stabil untuk penggunaan harian & lapangan</li>
+        </ul>
       </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>01 • EQUALIZER</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30">TRIAL + PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">32-Band Graphic EQ</h3>
-          <p class="text-xs text-gray-400 mt-1">Atur detail frekuensi dari 20Hz sub-bass hingga 20kHz treble kristal.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>02 • PARAMETRIC</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Parametric EQ</h3>
-          <p class="text-xs text-gray-400 mt-1">Koreksi titik frekuensi spesifik dengan kontrol Q-Factor presisi.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>03 • EXCITER</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Harmonic Exciter</h3>
-          <p class="text-xs text-gray-400 mt-1">Angkat kejernihan vokal dan pukulan bass agar terasa lebih hidup.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>04 • IMAGER</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Stereo Imager</h3>
-          <p class="text-xs text-gray-400 mt-1">Perluas panggung suara kanan-kiri dengan kunci mono di frekuensi sub.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>05 • REVERB</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Pro Space Reverb</h3>
-          <p class="text-xs text-gray-400 mt-1">Simulasi akustik ruangan &amp; panggung live yang natural.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>06 • DELAY</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Precision Delay</h3>
-          <p class="text-xs text-gray-400 mt-1">Atur pantulan gema dan sinkronisasi waktu sinyal audio.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>07 • DYNAMICS</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">5-Band Master MB &amp; Sub</h3>
-          <p class="text-xs text-gray-400 mt-1">Kontrol khusus SUB THR &amp; SUB GAIN (20–55 Hz) agar dentuman sub padat dan bulat.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>08 • LIMITER</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30">TRIAL + PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Anti-Clip Limiter</h3>
-          <p class="text-xs text-gray-400 mt-1">Cegah distorsi &amp; lindungi spul speaker atau driver TWS dari jebol.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>09 • RESONANCE</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Bass Resonance</h3>
-          <p class="text-xs text-gray-400 mt-1">Kontrol karakter getaran sub-low untuk karakter horeg maupun SQ.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>10 • CROSSOVER</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Active Crossover</h3>
-          <p class="text-xs text-gray-400 mt-1">Pemisahan jalur frekuensi Low, Mid, dan High layaknya DLMS fisik.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4">
-          <div class="flex items-center justify-between text-xs font-mono text-goldBright font-bold mb-1">
-            <span>11 • EFFECT</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-burgundy/60 text-goldBright border border-gold/30">PRO</span>
-          </div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Master DSP Effect</h3>
-          <p class="text-xs text-gray-400 mt-1">Sentuhan akhir karakter warna suara sesuai selera telinga Anda.</p>
-        </div>
-
-        <div class="console-card console-card-hover rounded-xl p-4 border-gold/40 bg-gradient-to-br from-burgundy/30 to-console">
-          <div class="text-xs font-mono text-emerald-400 font-bold mb-1">BONUS • AUTO TUNE &amp; REC</div>
-          <h3 class="font-bold text-sm sm:text-base text-white">Smart Auto-Tune + Rec</h3>
-          <p class="text-xs text-gray-300 mt-1">Tuning otomatis real-time di DSP Rack, rekam audio internal, &amp; bagikan preset terenkripsi.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Step-by-Step Purchase Guide -->
-  <section id="cara-beli" class="py-12 sm:py-16 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">PROSES CEPAT &amp; MUDAH</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Cara Pembelian &amp; Aktivasi Lisensi Pro</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="console-card rounded-2xl p-5 relative">
-          <span class="w-8 h-8 rounded-lg bg-burgundy border border-gold/40 text-goldBright font-mono font-bold text-sm flex items-center justify-center mb-3">1</span>
-          <h3 class="font-bold text-white text-base mb-1">Unduh &amp; Coba Trial</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Install <strong>SONAVIC V3.0.3</strong> di HP Anda dan tes langsung pemutar musik serta <strong>32-Band EQ</strong> gratis.</p>
-        </div>
-
-        <div class="console-card rounded-2xl p-5 relative">
-          <span class="w-8 h-8 rounded-lg bg-burgundy border border-gold/40 text-goldBright font-mono font-bold text-sm flex items-center justify-center mb-3">2</span>
-          <h3 class="font-bold text-white text-base mb-1">Bayar Lisensi Rp 40.000</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Klik tombol <strong>Aktivasi Lisensi Pro</strong>, bayar lewat scan <strong>QRIS</strong> atau transfer <strong>DANA</strong>, lalu screenshot buktinya.</p>
-        </div>
-
-        <div class="console-card rounded-2xl p-5 relative">
-          <span class="w-8 h-8 rounded-lg bg-burgundy border border-gold/40 text-goldBright font-mono font-bold text-sm flex items-center justify-center mb-3">3</span>
-          <h3 class="font-bold text-white text-base mb-1">Salin Device ID HP</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Tap badge <strong>TRIAL • BUKA PRO</strong> di pojok kiri atas aplikasi (atau modul terkunci), lalu tekan <strong>SALIN DEVICE ID</strong> (<code class="text-gold">SNV-XXXX-XXXX</code>).</p>
-        </div>
-
-        <div class="console-card rounded-2xl p-5 relative">
-          <span class="w-8 h-8 rounded-lg bg-burgundy border border-gold/40 text-goldBright font-mono font-bold text-sm flex items-center justify-center mb-3">4</span>
-          <h3 class="font-bold text-white text-base mb-1">Buka Semua Modul Pro</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Kirim bukti bayar &amp; Device ID ke WhatsApp Admin untuk menerima <strong>Kode Aktivasi Permanen</strong> (<code class="text-gold">EDYE-XXXX-XXXX-XXXX</code>).</p>
-        </div>
-      </div>
-
-      <!-- Bottom Call to Action Banner -->
-      <div class="mt-10 console-card rounded-2xl p-5 sm:p-8 border border-gold/35 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="w-full md:w-auto">
-          <span class="text-xs font-mono text-goldBright font-bold uppercase">SIAP BUKA SELURUH 11 MODUL DSP &amp; AUTO TUNE?</span>
-          <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Aktifkan Lisensi Permanen SONAVIC Sekarang</h3>
-          <p class="text-xs sm:text-sm text-gray-400 mt-1">Hanya <strong>Rp 40.000</strong> sekali bayar seumur hidup. Mendukung pembayaran QRIS &amp; DANA.</p>
-        </div>
-        <div class="w-full md:w-auto flex flex-col sm:flex-row gap-3">
-          <button type="button" id="btnBuyBottom" class="w-full md:w-auto gold-gradient-btn font-black text-xs sm:text-sm px-4 sm:px-6 py-3.5 sm:py-4 rounded-xl flex items-center justify-center text-center gap-2 cursor-pointer">
-            <span>AKTIVASI LISENSI PRO • Rp 40.000</span>
-          </button>
-          <a href="https://wa.me/6285156667887?text=Halo%20Admin%20Edi%20Krisdianto%20(EDYE%20PROJECT)%2C%20saya%20ingin%20bertanya%20seputar%20SONAVIC%20PRO%20AUDIO." target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-white border border-emerald-500/45 font-bold text-xs sm:text-sm px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl flex items-center justify-center text-center gap-2 transition">
-            <span>WA ADMIN: 0851-5666-7887</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-gray-500">
-    <p class="font-mono text-gray-400">&copy; 2026 EDYE PROJECT — SONAVIC PRO AUDIO DSP. All Rights Reserved.</p>
-    <p class="mt-1">Admin Resmi: <strong class="text-gray-300">EDI KRISDIANTO</strong> (<a href="https://wa.me/6285156667887" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-mono">0851-5666-7887</a>) • DANA a/n <strong class="text-gray-300">EDI KRISDIANTO</strong> • QRIS a/n <strong class="text-gray-300">SANOVIC</strong>.</p>
-    <p class="mt-1 text-red-400/90">Hati-hati penipuan! Nomor admin hanya satu, selain nomor &amp; nama rekening di atas dipastikan penipu.</p>
-  </footer>
-
-  <!-- =====================================================================
-       MODAL POP-UP CHANGELOG & TOMBOL DOWNLOAD APK
-       ===================================================================== -->
-  <div id="changelogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-    <div class="console-card w-full max-w-lg rounded-2xl border border-gold/50 overflow-hidden my-auto shadow-2xl">
-      
-      <!-- Header Modal -->
-      <div class="bg-gradient-to-r from-burgundy to-console px-5 py-4 border-b border-gold/25 flex items-center justify-between">
-        <div>
-          <span id="modalDownloadBadge" class="text-[10px] font-mono uppercase tracking-widest text-goldBright block">CATATAN RILIS • USER LAMA</span>
-          <h3 id="modalChangelogTitle" class="font-black text-base sm:text-lg text-white">SONAVIC PRO AUDIO V3.0.3</h3>
-        </div>
-        <button type="button" id="btnCloseChangelogModal" class="w-8 h-8 rounded-lg bg-black/40 hover:bg-black/70 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
-          ✕
-        </button>
-      </div>
-
-      <!-- Info Tanggal & Status -->
-      <div class="px-5 py-2.5 bg-obsidian/80 border-b border-white/10 flex items-center justify-between text-xs">
-        <span id="modalChangelogDate" class="font-mono text-gray-400">Rilis: 11 Desember 2026</span>
-        <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono text-[10px] font-bold">SIAP UNDUH</span>
-      </div>
-
-      <!-- Isi Perubahan & Gambar Preview -->
-      <div class="p-5 max-h-[62vh] overflow-y-auto space-y-4">
-        <!-- Preview Gambar Update -->
-        <div id="modalChangelogImageWrap" class="hidden rounded-xl overflow-hidden border border-gold/30 bg-obsidian">
-          <img id="modalChangelogImage" src="" alt="Preview Update SONAVIC" class="w-full h-auto object-cover" />
-          <p id="modalChangelogImageCaption" class="text-[11px] font-mono text-gray-400 px-3 py-2 bg-console/90 border-t border-white/10"></p>
-        </div>
-
-        <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider text-goldBright font-bold block mb-2">✨ Yang Baru &amp; Diperbaiki:</span>
-          <ul id="modalChangelogItems" class="space-y-2.5"></ul>
-        </div>
-
-        <div id="modalChangelogNote" class="bg-amber-500/10 border border-gold/30 rounded-xl p-3 text-xs text-amber-200 leading-relaxed"></div>
-      </div>
-
-      <!-- Footer Tombol Download Langsung -->
-      <div class="px-5 py-4 bg-obsidian/90 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
-        <a id="btnConfirmDownloadApk" href="#" class="w-full gold-gradient-btn font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span id="btnConfirmDownloadText">UNDUH APK SEKARANG (V3.0.3)</span>
+      <div class="actions">
+        <!-- Ganti href dengan link APK SONAVIC milikmu -->
+        <a class="btn btn-primary" href="LINK_DOWNLOAD_SONAVIC_APK" target="_blank" rel="noopener">
+          Download SONAVIC
         </a>
-        <button type="button" id="btnCancelChangelogModal" class="sm:w-auto px-4 py-3 rounded-xl bg-panel hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-300 cursor-pointer">
-          Batal
-        </button>
+        <a class="btn btn-secondary" href="https://wa.me/628XXXXXXXXXX?text=Halo%20EDYE%20PROJECT%2C%20saya%20mau%20order%20lisensi%20SONAVIC" target="_blank" rel="noopener">
+          Aktivasi WA
+        </a>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- =====================================================================
-       MODAL PEMBAYARAN INTERAKTIF (QRIS & DANA)
-       ===================================================================== -->
-  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-    <div class="console-card w-full max-w-md rounded-2xl border border-gold/50 overflow-hidden my-auto shadow-2xl">
-      
-      <!-- Modal Header -->
-      <div class="bg-gradient-to-r from-burgundy to-console px-5 py-4 border-b border-gold/25 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-widest text-goldBright block">CHECKOUT LISENSI RESMI</span>
-          <h3 class="font-black text-base sm:text-lg text-white">SONAVIC PRO AUDIO</h3>
-        </div>
-        <button type="button" id="btnCloseModal" class="w-8 h-8 rounded-lg bg-black/40 hover:bg-black/70 text-gray-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
-          ✕
-        </button>
+    <!-- Kolom Kanan: DAW-DROID -->
+    <section class="card daw-droid">
+      <div>
+        <span class="badge">PREFIX DD- • TRIAL 48 JAM</span>
+        <h2>DAW-DROID</h2>
+        <p class="desc">
+          Player & mastering audio Android dengan FFT multi-mode, kontrol YouTube, dan perekam internal.
+        </p>
+        <ul class="features">
+          <li>• FFT Live 5 mode + skema warna</li>
+          <li>• Trial 48 jam & auto-restore lisensi PRO</li>
+          <li>• Tema hijau toska kombinasi emas</li>
+        </ul>
       </div>
-
-      <!-- Ringkasan Nominal -->
-      <div class="px-5 py-3 bg-obsidian/70 border-b border-white/10 flex items-center justify-between">
-        <span class="text-xs text-gray-400">Total Pembayaran</span>
-        <span class="text-lg font-black text-goldBright font-mono">Rp 40.000</span>
+      <div class="actions">
+        <!-- Ganti href dengan link APK DAW-DROID milikmu -->
+        <a class="btn btn-primary" href="LINK_DOWNLOAD_DAW_DROID_APK" target="_blank" rel="noopener">
+          Download DAW-DROID
+        </a>
+        <a class="btn btn-secondary" href="https://wa.me/628XXXXXXXXXX?text=MAU%20TRIAL%20DAW-DROID" target="_blank" rel="noopener">
+          Minta Trial / PRO
+        </a>
       </div>
+    </section>
+  </main>
 
-      <!-- Tab Pilihan QRIS / DANA -->
-      <div class="grid grid-cols-2 gap-2 p-4 pb-0">
-        <button type="button" id="tabQris" class="py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-burgundy/60 border-gold text-goldBright">
-          SCAN QRIS
-        </button>
-        <button type="button" id="tabDana" class="py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-obsidian border-white/10 text-gray-400 hover:text-white">
-          TRANSFER DANA
-        </button>
-      </div>
-
-      <!-- Konten QRIS -->
-      <div id="panelQris" class="p-5 text-center">
-        <div class="bg-white rounded-xl p-3 max-w-[210px] mx-auto mb-3 shadow-lg">
-          <img id="qrisImgPreview" src="./qris.jpg" alt="Kode QRIS SANOVIC" class="w-full h-auto rounded-lg" />
-        </div>
-        <p class="text-xs text-gray-300 font-semibold">QRIS A/N SANOVIC • ALL PAYMENT</p>
-        <p class="text-[11px] text-gray-400 mt-1">Pastikan nama merchant tertera <strong class="text-goldBright">SANOVIC</strong> saat scan menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking senilai <strong class="text-goldBright">Rp 40.000</strong>.</p>
-      </div>
-
-      <!-- Konten DANA -->
-      <div id="panelDana" class="p-5 hidden">
-        <div class="bg-obsidian border border-white/10 rounded-xl p-4 text-center">
-          <span class="text-[11px] font-mono text-sky-400 font-bold uppercase tracking-wider">TUJUAN TRANSFER DANA</span>
-          <div id="danaNumberDisplay" class="text-2xl font-mono font-black text-white my-2 tracking-wider">082223333385</div>
-          <p id="danaNameDisplay" class="text-xs text-gray-400 mb-3">A/N EDI KRISDIANTO</p>
-          <button type="button" id="btnCopyDana" class="w-full py-2.5 px-4 rounded-lg bg-panel hover:bg-white/10 border border-gold/40 text-goldBright font-bold text-xs transition cursor-pointer">
-            SALIN NOMOR DANA
-          </button>
-        </div>
-      </div>
-
-      <!-- Peringatan Keamanan Transaksi di Modal -->
-      <div class="px-5 pb-3">
-        <div class="bg-red-950/60 border border-red-500/45 rounded-xl p-3 text-[11px] text-gray-200 leading-relaxed">
-          <strong class="text-red-400 block mb-0.5">⚠️ HATI-HATI PENIPUAN:</strong>
-          Nomor Admin hanya satu: <strong class="text-emerald-300 font-mono">0851-5666-7887</strong> (<strong>EDI KRISDIANTO</strong>). Transfer <strong>DANA</strong> hanya a/n <strong class="text-goldBright">EDI KRISDIANTO</strong> dan <strong>QRIS</strong> hanya a/n <strong class="text-goldBright">SANOVIC</strong>. Selain itu dipastikan <strong>PENIPU</strong>!
-        </div>
-      </div>
-
-      <!-- Input Device ID & Tombol Konfirmasi WhatsApp -->
-      <div class="px-5 pb-5 space-y-3">
-        <div>
-          <label for="deviceIdInput" class="block text-[11px] font-mono text-gray-400 mb-1">DEVICE ID HP ANDA (SALIN DARI APLIKASI)</label>
-          <input id="deviceIdInput" type="text" placeholder="Contoh: SNV-3B3D-5907" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-xs font-mono text-white uppercase placeholder-gray-600 outline-none" />
-        </div>
-
-        <button type="button" id="btnConfirmWa" class="w-full gold-gradient-btn font-black text-xs py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
-          <span>KONFIRMASI BUKTI BAYAR VIA WHATSAPP</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       SCRIPT INTERAKTIF & KONFIGURASI UPDATE (CUKUP EDIT BAGIAN INI SAJA)
-       ===================================================================== -->
-  <script>
-    const STORE_CONFIG = {
-      appName: "SONAVIC PRO AUDIO",
-      latestVersion: "V3.0.3",
-      baseDownloadCount: 645,
-      priceFormatted: "Rp 40.000",
-      adminName: "EDI KRISDIANTO",
-      adminWhatsApp: "6285156667887",
-      danaNumber: "082223333385",
-      danaAccountName: "EDI KRISDIANTO",
-      qrisAccountName: "SANOVIC",
-      oldUserApkUrl: "https://github.com/elstore397-sudo/Sonavic-downdload/releases/download/Latest/SONAVIC_V3.0.3.apk",
-      newUserApkUrl: "https://github.com/elstore397-sudo/Sonavic-downdload/releases/download/Latest/SONAVIC_V3.0.3.apk",
-      customQrisImageUrl: "./qris.jpg"
-    };
-
-    // DAFTAR RIWAYAT UPDATE / CHANGELOG
-    const CHANGELOG_DATA = [
-      {
-        version: "V3.0.3",
-        date: "11 Desember 2026",
-        isLatest: true,
-        image: "",
-        imageCaption: "Smart Acoustic Auto-Tuner & Panel Monitoring Real-Time di DSP Rack SONAVIC V3.0.3",
-        note: "Pengguna lama V3.0.0 – V3.0.2 yang lisensinya sudah aktif cukup install menimpa APK lama (tanpa uninstall / hapus data) dan otomatis berstatus PRO AKTIF tanpa perlu aktivasi ulang.",
-        changes: [
-          { type: "UPDATE", text: "Pembaruan versi sistem ke SONAVIC PRO AUDIO V3.0.3." },
-          { type: "BARU", text: "Smart Acoustic Auto-Tuner di dalam menu DSP Rack: menganalisis karakter spektrum audio secara real-time untuk mengangkat sub-bass (20–55 Hz), memangkas area mendem (250–400 Hz), dan memperjelas detail vokal tanpa merusak dinamika lagu." },
-          { type: "BARU", text: "Panel Monitoring Real-Time AUTO TUNE lengkap dengan kurva perbandingan spektrum mulus (Raw Input vs Auto-Tuned Output), deteksi karakter sinyal akustik otomatis, tombol Lock Curve, pemilih intensitas (Soft 50% / Balanced 100% / Aggressive 130%), serta matriks status aktif/bypass 11 modul." },
-          { type: "PERBAIKAN", text: "Perbaikan Media Player Lokal berbasis folder aktif (FOLDER SONAVIC default + pilih folder manual dengan mode replace anti-duplikat), tombol Refresh folder, serta fitur Tap & Tahan (Long-Press) untuk menghapus file permanen langsung dari daftar." },
-          { type: "OPTIMASI", text: "Penyederhanaan bilah header atas agar judul SONAVIC PRO AUDIO V3.0.3 tampil lebih lega serta konsistensi tampilan penuh baik saat DSP Rack dibuka maupun dilipat." }
-        ]
-      },
-      {
-        version: "V3.0.2",
-        date: "10 Desember 2026",
-        isLatest: false,
-        image: "",
-        imageCaption: "Arsitektur Dual-Stage: MIX BUS (Stage 1 Input & FX Send) & CONSOLE (Stage 2 4-Way DLMS Output)",
-        note: "Pembaruan pengaturan Audio Buffer Size dan pemisahan routing MIX BUS & CONSOLE.",
-        changes: [
-          { type: "UPDATE", text: "Pembaruan versi sistem ke SONAVIC PRO AUDIO V3.0.2." },
-          { type: "BARU", text: "Pengaturan Audio Buffer Size (AUTO, 50 ms, 100 ms, 150 ms) untuk menjaga aliran suara musik tetap mulus & bebas bunyi kretek-kretek di berbagai spesifikasi HP Android." },
-          { type: "BARU", text: "Pemisahan Routing MIX BUS & CONSOLE (4-Way DLMS): MIX BUS mengatur tahap awal (Input Gain, Dry/Wet EQ, Exciter, Space FX, Stereo Width, Sub Drive, Pre-Master) dan CONSOLE mengatur 4-Way Output mandiri (SUB, LOW, MID, HIGH, SUB PUNCH, CH L/R)." },
-          { type: "OPTIMASI", text: "Desain ulang halaman CONSOLE dengan grafik kurva frekuensi lebar & jalur fader tinggi penuh." },
-          { type: "PERBAIKAN", text: "Anti-stutter video YouTube saat keyboard muncul di Android 14, sinkronisasi ikon Play/Pause pada mini-player mengambang, serta perbaikan tombol Salin Device ID (SNV-XXXX-XXXX)." }
-        ]
-      },
-      {
-        version: "V3.0.1",
-        date: "9 Desember 2026",
-        isLatest: false,
-        image: "",
-        imageCaption: "Tampilan 5-Band EDYE MASTER MB dengan pita khusus SUB 20–55 Hz",
-        note: "Pengenalan sistem Freemium Module Lock dan kontrol SUB THR & SUB GAIN 20–55 Hz.",
-        changes: [
-          { type: "BARU", text: "Sistem Lisensi & Mode Trial Freemium: Pengguna baru bebas mengetes pemutar YouTube/MP3 internal, 32-Band Graphic EQ, dan Anti-Clip Limiter tanpa batas waktu; aktivasi lisensi permanen membuka seluruh 11 modul DSP lengkap, Recorder, dan Simpan/Bagikan Preset." },
-          { type: "BARU", text: "Penambahan SUB THR & SUB GAIN di modul EDYE MASTER MB (5-Band Mastering Chain khusus pita SUB 20–55 Hz) agar dentuman sub-bass lebih padat & bulat tanpa mengganggu pita LOW." },
-          { type: "BARU", text: "Arsitektur Pointer Panah khusus bagi pengguna mouse eksternal (Bluetooth, Dongle Wireless, Kabel, maupun OTG) — geser fader atas-bawah dan gulir modul kanan-kiri jauh lebih presisi." },
-          { type: "PERBAIKAN", text: "VU Fader Sync (ON/OFF) serta Anti-Pause pemutar YouTube internal saat tampilan floating maupun di-minimize." }
-        ]
-      },
-      {
-        version: "V3.0.0",
-        date: "6 Desember 2026",
-        isLatest: false,
-        image: "",
-        imageCaption: "",
-        note: "Perombakan besar antarmuka konsol gelap EDYE PROJECT dan arsitektur DSP V3.",
-        changes: [
-          { type: "BARU", text: "Tampilan konsol baru dengan DSP Rack lipat, 32-Band Graphic EQ (CH L & CH R), Parametric EQ, dan Mix Bus Studio Fader." },
-          { type: "BARU", text: "Internal Audio Recorder (MP3 / WAV / M4A) tersimpan otomatis ke folder Music/SONAVIC." },
-          { type: "OPTIMASI", text: "Kalibrasi preset Sound Horeg Glerr, Pop & Acoustic, serta Car Audio & SQL." }
-        ]
-      },
-      {
-        version: "V2.3.4",
-        date: "5 Desember 2026",
-        isLatest: false,
-        image: "",
-        imageCaption: "",
-        note: "Pembaruan modul efek spasial dan pemutar media internal.",
-        changes: [
-          { type: "BARU", text: "Integrasi modul Reverb, Harmonic, Delay, dan Transposer." },
-          { type: "BARU", text: "Floating YouTube Player dan Local MP3/MP4 Video Player dengan layar tetap menyala." }
-        ]
-      }
-    ];
-
-    let activeMethod = 'qris';
-    const DOWNLOAD_COUNTER_API = "https://api.counterapi.dev/v1/edye-project-sonavic/apk-downloads";
-    const LOCAL_DOWNLOAD_KEY = "sonavic_download_count_v1";
-
-    function formatNumberId(num) {
-      return Number(num).toLocaleString("id-ID");
-    }
-
-    function updateDownloadDisplay(count) {
-      const el = document.getElementById("downloadCountDisplay");
-      if (el) {
-        el.textContent = formatNumberId(count);
-      }
-    }
-
-    function getLocalDownloadCount() {
-      const saved = parseInt(localStorage.getItem(LOCAL_DOWNLOAD_KEY), 10);
-      return (!isNaN(saved) && saved >= STORE_CONFIG.baseDownloadCount)
-        ? saved
-        : STORE_CONFIG.baseDownloadCount;
-    }
-
-    function initDownloadCounter() {
-      const currentLocal = getLocalDownloadCount();
-      updateDownloadDisplay(currentLocal);
-
-      fetch(DOWNLOAD_COUNTER_API + "/")
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(data) {
-          if (data && typeof data.count === "number") {
-            const total = STORE_CONFIG.baseDownloadCount + data.count;
-            localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(total));
-            updateDownloadDisplay(total);
-          }
-        })
-        .catch(function() {
-          // Gunakan angka lokal jika offline
-        });
-    }
-
-    function incrementDownloadCounter() {
-      const nextLocal = getLocalDownloadCount() + 1;
-      localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(nextLocal));
-      updateDownloadDisplay(nextLocal);
-
-      fetch(DOWNLOAD_COUNTER_API + "/up")
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(data) {
-          if (data && typeof data.count === "number") {
-            const total = STORE_CONFIG.baseDownloadCount + data.count;
-            localStorage.setItem(LOCAL_DOWNLOAD_KEY, String(total));
-            updateDownloadDisplay(total);
-          }
-        })
-        .catch(function() {
-          // Angka tetap bertambah di perangkat user jika API gagal
-        });
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(function() {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
-    }
-
-    function getBadgeClass(type) {
-      if (type === "BARU") return "bg-amber-500/20 text-goldBright border-gold/45";
-      if (type === "PERBAIKAN") return "bg-rose-500/20 text-rose-300 border-rose-500/45";
-      if (type === "OPTIMASI") return "bg-sky-500/20 text-sky-300 border-sky-500/45";
-      return "bg-emerald-500/20 text-emerald-300 border-emerald-500/45";
-    }
-
-    function renderChangelogSection() {
-      const listEl = document.getElementById('changelogList');
-      if (!listEl) return;
-
-      listEl.innerHTML = CHANGELOG_DATA.map(function(entry) {
-        const itemsHtml = entry.changes.map(function(c) {
-          return (
-            '<li class="flex items-start gap-2.5 text-xs sm:text-sm text-gray-200 leading-relaxed">' +
-              '<span class="shrink-0 mt-0.5 px-2 py-0.5 text-[10px] font-mono font-bold rounded border ' + getBadgeClass(c.type) + '">' + c.type + '</span>' +
-              '<span>' + c.text + '</span>' +
-            '</li>'
-          );
-        }).join('');
-
-        const imageHtml = (entry.image && entry.image.trim() !== "")
-          ? '<div class="mt-3 rounded-xl overflow-hidden border border-gold/30 bg-obsidian">' +
-              '<img src="' + entry.image + '" alt="Update ' + entry.version + '" class="w-full h-auto object-cover" />' +
-              (entry.imageCaption ? '<p class="text-[11px] font-mono text-gray-400 px-3 py-2 bg-console border-t border-white/10">' + entry.imageCaption + '</p>' : '') +
-            '</div>'
-          : '';
-
-        const noteHtml = entry.note
-          ? '<div class="mt-3 text-xs text-amber-200/95 bg-amber-500/10 border border-gold/30 rounded-xl px-3.5 py-2.5">ℹ️ ' + entry.note + '</div>'
-          : '';
-
-        return (
-          '<details ' + (entry.isLatest ? 'open ' : '') + 'class="group console-card rounded-2xl overflow-hidden ' + (entry.isLatest ? 'border-gold/50' : 'border-white/10') + '">' +
-            '<summary class="flex items-center justify-between px-5 py-4 cursor-pointer select-none hover:bg-white/[0.02] transition">' +
-              '<div class="flex items-center gap-2.5 flex-wrap">' +
-                '<span class="font-black text-sm sm:text-base text-white">SONAVIC ' + entry.version + '</span>' +
-                (entry.isLatest ? '<span class="px-2 py-0.5 text-[10px] font-mono font-black rounded bg-goldBright text-obsidian">LATEST</span>' : '') +
-              '</div>' +
-              '<div class="flex items-center gap-2.5">' +
-                '<span class="text-xs font-mono text-gray-400">' + entry.date + '</span>' +
-                '<span class="text-gold text-xs group-open:rotate-180 transition-transform">▼</span>' +
-              '</div>' +
-            '</summary>' +
-            '<div class="px-5 pb-5 pt-2 border-t border-white/10">' +
-              '<ul class="space-y-2.5 mt-2">' + itemsHtml + '</ul>' +
-              imageHtml +
-              noteHtml +
-            '</div>' +
-          '</details>'
-        );
-      }).join('');
-    }
-
-    function openChangelogModal(userType) {
-      const latest = CHANGELOG_DATA[0];
-      const modal = document.getElementById('changelogModal');
-      const badgeEl = document.getElementById('modalDownloadBadge');
-      const titleEl = document.getElementById('modalChangelogTitle');
-      const dateEl = document.getElementById('modalChangelogDate');
-      const itemsEl = document.getElementById('modalChangelogItems');
-      const noteEl = document.getElementById('modalChangelogNote');
-      const imgWrap = document.getElementById('modalChangelogImageWrap');
-      const imgEl = document.getElementById('modalChangelogImage');
-      const imgCapEl = document.getElementById('modalChangelogImageCaption');
-      const downloadBtn = document.getElementById('btnConfirmDownloadApk');
-      const downloadBtnText = document.getElementById('btnConfirmDownloadText');
-
-      const isOldUser = userType === 'old';
-      badgeEl.textContent = isOldUser ? 'UPDATE USER LAMA • LISENSI TETAP AKTIF' : 'MODE TRIAL GRATIS • PENGGUNA BARU';
-      titleEl.textContent = STORE_CONFIG.appName + ' ' + latest.version;
-      dateEl.textContent = 'Rilis: ' + latest.date;
-
-      itemsEl.innerHTML = latest.changes.map(function(c) {
-        return (
-          '<li class="flex items-start gap-2.5 text-xs text-gray-200 leading-relaxed">' +
-            '<span class="shrink-0 mt-0.5 px-1.5 py-0.5 text-[9px] font-mono font-bold rounded border ' + getBadgeClass(c.type) + '">' + c.type + '</span>' +
-            '<span>' + c.text + '</span>' +
-          '</li>'
-        );
-      }).join('');
-
-      if (latest.image && latest.image.trim() !== "") {
-        imgEl.src = latest.image;
-        imgCapEl.textContent = latest.imageCaption || '';
-        imgCapEl.style.display = latest.imageCaption ? 'block' : 'none';
-        imgWrap.classList.remove('hidden');
-      } else {
-        imgWrap.classList.add('hidden');
-      }
-
-      if (latest.note) {
-        noteEl.textContent = 'ℹ️ ' + latest.note;
-        noteEl.classList.remove('hidden');
-      } else {
-        noteEl.classList.add('hidden');
-      }
-
-      downloadBtn.href = isOldUser ? STORE_CONFIG.oldUserApkUrl : STORE_CONFIG.newUserApkUrl;
-      downloadBtnText.textContent = isOldUser
-        ? 'UNDUH UPDATE USER LAMA (' + latest.version + ')'
-        : 'UNDUH GRATIS MODE TRIAL (' + latest.version + ')';
-
-      downloadBtn.onclick = function() {
-        incrementDownloadCounter();
-        showToast('Mengunduh SONAVIC_' + latest.version + '.apk...');
-        setTimeout(closeChangelogModal, 600);
-      };
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeChangelogModal() {
-      const modal = document.getElementById('changelogModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openPaymentModal(defaultTab) {
-      const modal = document.getElementById('paymentModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      switchPaymentTab(defaultTab || 'qris');
-    }
-
-    function closePaymentModal() {
-      const modal = document.getElementById('paymentModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function switchPaymentTab(method) {
-      activeMethod = method;
-      const tabQris = document.getElementById('tabQris');
-      const tabDana = document.getElementById('tabDana');
-      const panelQris = document.getElementById('panelQris');
-      const panelDana = document.getElementById('panelDana');
-
-      if (method === 'qris') {
-        tabQris.className = "py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-burgundy/60 border-gold text-goldBright";
-        tabDana.className = "py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-obsidian border-white/10 text-gray-400 hover:text-white";
-        panelQris.classList.remove('hidden');
-        panelDana.classList.add('hidden');
-      } else {
-        tabDana.className = "py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-burgundy/60 border-gold text-goldBright";
-        tabQris.className = "py-2.5 px-3 rounded-xl font-bold text-xs border transition cursor-pointer bg-obsidian border-white/10 text-gray-400 hover:text-white";
-        panelDana.classList.remove('hidden');
-        panelQris.classList.add('hidden');
-      }
-    }
-
-    function copyDanaNumber() {
-      const cleanNumber = STORE_CONFIG.danaNumber.replace(/[^0-9]/g, '');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cleanNumber).then(function() {
-          showToast("Nomor DANA berhasil disalin!");
-        }).catch(function() {
-          showToast("Nomor DANA: " + cleanNumber);
-        });
-      } else {
-        showToast("Nomor DANA: " + cleanNumber);
-      }
-    }
-
-    function confirmToWhatsApp() {
-      const rawDeviceId = document.getElementById('deviceIdInput').value.trim().toUpperCase();
-      const metode = activeMethod === 'qris' ? 'QRIS (a/n SANOVIC)' : 'Transfer DANA (a/n EDI KRISDIANTO)';
-
-      const deviceBlock = rawDeviceId
-        ? "*Device ID (Ketuk untuk salin):*\n```" + rawDeviceId + "```"
-        : "*Device ID:* _(Belum diisi - akan dikirim menyusul)_";
-
-      const pesan =
-        "Halo Admin *" + STORE_CONFIG.adminName + "* (*EDYE PROJECT*),\n\n" +
-        "Saya sudah melakukan pembayaran *" + STORE_CONFIG.appName + "* (" + STORE_CONFIG.priceFormatted + ") via *" + metode + "*.\n\n" +
-        deviceBlock + "\n\n" +
-        "Berikut saya lampirkan bukti transfernya. Mohon diproses kode aktivasinya. Terima kasih!";
-
-      const waUrl = "https://wa.me/" + STORE_CONFIG.adminWhatsApp + "?text=" + encodeURIComponent(pesan);
-      window.location.href = waUrl;
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('danaNumberDisplay').textContent = STORE_CONFIG.danaNumber;
-      document.getElementById('danaNameDisplay').textContent = "A/N " + STORE_CONFIG.danaAccountName;
-      document.getElementById('latestVersionBadge').textContent = "● TERBARU: " + STORE_CONFIG.latestVersion;
-      document.getElementById('labelOldUserVersion').textContent = "SONAVIC " + STORE_CONFIG.latestVersion + " • LIHAT CHANGELOG";
-      document.getElementById('labelNewUserVersion').textContent = "SONAVIC " + STORE_CONFIG.latestVersion + " • LIHAT CHANGELOG";
-
-      const qrisImg = document.getElementById('qrisImgPreview');
-      if (STORE_CONFIG.customQrisImageUrl && STORE_CONFIG.customQrisImageUrl.trim() !== "") {
-        qrisImg.src = STORE_CONFIG.customQrisImageUrl;
-      }
-
-      // Inisialisasi penghitung unduhan (mulai 645 unduhan)
-      initDownloadCounter();
-
-      // Render daftar riwayat update di halaman utama
-      renderChangelogSection();
-
-      // Tombol download membuka pop-up changelog lebih dulu
-      document.getElementById('btnDownloadOldUser').addEventListener('click', function() {
-        openChangelogModal('old');
-      });
-
-      document.getElementById('btnDownloadNewUser').addEventListener('click', function() {
-        openChangelogModal('new');
-      });
-
-      document.getElementById('btnCloseChangelogModal').addEventListener('click', closeChangelogModal);
-      document.getElementById('btnCancelChangelogModal').addEventListener('click', closeChangelogModal);
-      document.getElementById('changelogModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-          closeChangelogModal();
-        }
-      });
-
-      // Tombol beli & modal pembayaran
-      document.getElementById('btnBuyHero').addEventListener('click', function() {
-        openPaymentModal('qris');
-      });
-
-      document.getElementById('btnBuyBottom').addEventListener('click', function() {
-        openPaymentModal('qris');
-      });
-
-      document.getElementById('btnCloseModal').addEventListener('click', closePaymentModal);
-
-      document.getElementById('tabQris').addEventListener('click', function() {
-        switchPaymentTab('qris');
-      });
-
-      document.getElementById('tabDana').addEventListener('click', function() {
-        switchPaymentTab('dana');
-      });
-
-      document.getElementById('btnCopyDana').addEventListener('click', copyDanaNumber);
-      document.getElementById('btnConfirmWa').addEventListener('click', confirmToWhatsApp);
-
-      const deviceInput = document.getElementById('deviceIdInput');
-      deviceInput.addEventListener('input', function() {
-        this.value = this.value.toUpperCase().replace(/\s+/g, '');
-      });
-
-      document.getElementById('paymentModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-          closePaymentModal();
-        }
-      });
-    });
-  </script>
+  <footer>
+    © 2026 EDYE PROJECT — All rights reserved.
+  </footer>
 </body>
 </html>
